@@ -1,35 +1,61 @@
-# Xin98 的 Skills 收藏夹
+# Xin98 的 Skills 插件市场
 
-按要完成的任务找 Skill。**外部**条目保留上游地址和安装命令，**原创**条目直接在对应分类下维护源码。
+在 Codex 或 Claude Code 中添加一次 `xin98-skills`，就能按需安装下列插件。每个插件只加载一个 Skill。外部条目直接从上游获取，原创 Skill 在本仓库维护。
 
-| 分类 | 什么时候用 | 条目与示例 |
-| --- | --- | --- |
-| [界面与交互（UI/UX）](skills/ui-ux/) | 设计网页、应用界面和组件，检查交互与可访问性 | [UI UX Pro Max](skills/ui-ux/#ui-ux-pro-max) · 外部 |
-| [演示文稿（PPT）](skills/presentations/) | 梳理汇报逻辑、编写逐页内容、制作幻灯片 | [添加第一份原创 Skill](skills/presentations/#新建原创-skill) |
+| 分类 | 插件 | 适合的任务 | 运行要求 |
+| --- | --- | --- | --- |
+| 演示文稿（PPT） | [PPT Master](skills/presentations/#ppt-master) | 把材料做成可编辑的 PowerPoint，优化已有幻灯片 | [Python 3.10–3.14 和依赖](skills/presentations/#安装-python-依赖) |
+| 界面与交互（UI/UX） | [UI UX Pro Max](skills/ui-ux/#ui-ux-pro-max) | 选择配色、字体和图表，评审网页和应用 | Python 3 |
 
-## 安装和更新
+## 快速安装
 
-以下命令使用 [Skills CLI](https://github.com/vercel-labs/skills)，需要 Git 和 Node.js 22.20+。在**要使用 Skill 的项目目录**中执行。示例使用 Codex，`-p` 表示仅安装到当前项目。
+选择你使用的客户端。先添加市场，再执行需要的插件安装命令。安装 **PPT Master** 后还需[安装 Python 依赖](skills/presentations/#安装-python-依赖)。
+
+### Codex
 
 ```bash
-# 首次安装，直接从上游选择这一个 Skill
-npx skills@1.12.2 add nextlevelbuilder/ui-ux-pro-max-skill -s ui-ux-pro-max -a codex -p
+codex plugin marketplace add https://github.com/Xin98/skills.git
+codex plugin list --marketplace xin98-skills
 
-# 检查当前项目已安装的 Skill
-npx skills@1.12.2 check -p
-
-# 只刷新这一项
-npx skills@1.12.2 update ui-ux-pro-max -p
+codex plugin add ppt-master@xin98-skills
+codex plugin add ui-ux-pro-max@xin98-skills
 ```
 
-要批量刷新，运行 `npx skills@1.12.2 update -p`。范围包括当前项目中通过 CLI 安装的其他远程 Skill。更新前请确认来源可信，保留需要的本地修改。
+### Claude Code
 
-命令中的 `1.12.2` 是 CLI 版本。外部 Skill 首次安装时读取上游默认分支，之后在执行 `update` 时刷新。目标项目的 `skills-lock.json` 记录实际安装的提交。用 `skills install` 从锁文件恢复会沿用原版本。仅克隆本收藏夹不会下载外部 Skill。
+```bash
+claude plugin marketplace add https://github.com/Xin98/skills.git
+claude plugin list --available --json
 
-## 收录约定
+claude plugin install ppt-master@xin98-skills
+claude plugin install ui-ux-pro-max@xin98-skills
+```
 
-1. 按主要产出选分类。例如，做一份产品发布会幻灯片归入 PPT，设计产品的注册页归入 UI/UX。新增分类时创建 `skills/<分类>/README.md`，再补上方导航。
-2. **外部**条目参照 [UI UX Pro Max](skills/ui-ux/)，在分类页写明用途、上游链接、Skill 名称、运行要求和安装命令。一个仓库有多个 Skill 时用 `-s` 指定目标。
-3. **原创**条目按 `skills/<分类>/<名称>/SKILL.md` 存放，可附带 `scripts/`、`references/` 和 `assets/`。名称在整个收藏夹内保持唯一。参见 [PPT 创作示例](skills/presentations/)。
+安装后开启新会话，试试「用 PPT Master 把这份周报整理成 5 页可编辑的 PPT」或「用 UI UX Pro Max 评审这个注册页的移动端体验」。
 
-在收藏夹根目录运行 `npx skills@1.12.2 add . --list` 可查看已写好的原创 Skill。只有分类说明时，列表为空是正常的。
+只想在当前项目使用时，也可按 [PPT](skills/presentations/#仅在当前项目安装) 或 [UI/UX](skills/ui-ux/#仅在当前项目安装) 分类页的说明使用 Skills CLI。同一 Skill 选一种安装方式即可，避免重复加载。
+
+## 刷新插件
+
+市场清单决定能找到哪些插件。外部插件跟随上游默认分支，安装或刷新时获取新内容。只需刷新你已安装的插件，下例以 PPT Master 为例，更新另一个时将 `ppt-master` 换成 `ui-ux-pro-max`。
+
+| 客户端 | 刷新市场清单 | 刷新插件内容 |
+| --- | --- | --- |
+| Codex | `codex plugin marketplace upgrade xin98-skills` | `codex plugin add ppt-master@xin98-skills` |
+| Claude Code | `claude plugin marketplace update xin98-skills` | `claude plugin update ppt-master@xin98-skills` |
+
+更新前请检查上游变化。更新后重新打开会话。PPT Master 的依赖如有变动，请在原 Python 环境里重新安装新版依赖。
+
+如果用的是项目级 Skills CLI，运行 `npx skills@1.12.2 check -p` 检查更新，`npx skills@1.12.2 update -p` 批量更新项目中的远程 Skill。这里的版本号只固定 CLI。项目的 `skills-lock.json` 记录安装的提交，`skills install` 按锁文件恢复。
+
+## 添加收藏与原创作品
+
+两个客户端共用 [marketplace.json](.claude-plugin/marketplace.json)。收录前检查来源、许可和脚本，选择对应的分类页，并在上表补一行。
+
+- **外部 Skill** · 参照现有条目，在 `plugins` 数组中添加 `git-subdir` 来源。`url` 指向 Git 仓库，`path` 指向包含 `SKILL.md` 的子目录。无需复制上游源码或手动追踪版本。
+- **原创 Skill** · 按 `skills/<分类>/<名称>/SKILL.md` 存放源码，在清单里用相对路径注册。见 [原创 PPT Skill 示例](skills/presentations/#新建原创-skill)。
+- **新分类** · 创建 `skills/<分类>/README.md`，写明用途、来源和使用方法。插件名称在整个市场内保持唯一。
+
+这里的 `"strict": false` 允许用市场条目描述没有独立插件清单的 Skill。`"skills": ["./."]` 指向所选目录本身。Codex 会忽略仅写成 `"./"` 的路径。
+
+提交前可在仓库根目录运行 `claude plugin validate .claude-plugin/marketplace.json --strict` 检查清单。还需实际安装并确认客户端加载了目标 Skill，尤其是上游目录变动后。

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "xin98-skills",
+  "owner": { "name": "Xin98" },
+  "metadata": {
+    "description": "按用途收录的原创和外部 Skill，每个插件都可以单独安装。"
+  },
+  "plugins": [
+    {
+      "name": "ui-ux-pro-max",
+      "description": "界面与交互设计。检索配色、字体、图表和交互指南，辅助设计和评审网页与应用。需要 Python 3。",
+      "author": { "name": "Next Level Builder" },
+      "homepage": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "license": "MIT",
+      "category": "design",
+      "keywords": ["ui", "ux", "design", "界面", "交互"],
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
+        "path": ".claude/skills/ui-ux-pro-max"
+      },
+      "strict": false,
+      "skills": ["./."]
+    },
+    {
+      "name": "ppt-master",
+      "description": "演示文稿制作。将文档、数据或提纲转为可编辑的 PowerPoint，也能优化已有幻灯片。需要 Python 3.10–3.14，首次使用前请安装 Skill 目录下 requirements.txt 中的依赖。",
+      "author": { "name": "Hugo He" },
+      "homepage": "https://github.com/hugohe3/ppt-master",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": ["ppt", "pptx", "powerpoint", "presentation", "演示文稿", "幻灯片"],
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/hugohe3/ppt-master.git",
+        "path": "skills/ppt-master"
+      },
+      "strict": false,
+      "skills": ["./."]
+    }
+  ]
+}
